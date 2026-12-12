@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enzymeart"
+version = "0.1.0"
+description = "Function-guided enzyme design and computational evaluation"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "biopython",
+    "numpy",
+    "omegaconf==2.3.0",
+    "tokenizers",
+    "torch>=2.6",
+    "tqdm",
+    "transformers==5.16.1",
+]
+
+[project.scripts]
+enzymeart = "enzymeart.cli:main"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+include = ["enzymeart", "enzymeart.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+enzymeart = [
+    "resources/esm2_t30_150M_UR50D/*.json",
+    "resources/esm2_t30_150M_UR50D/*.txt",
+    "resources/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext/*.json",
+    "resources/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext/*.txt",
+    "resources/kinetics/*.ckpt",
+    "_vendor/proteinmpnn/LICENSE",
+    "_vendor/proteinmpnn/README.md",
+    "_vendor/proteinmpnn/*.py",
+    "_vendor/proteinmpnn/vanilla_model_weights/*.pt",
+]

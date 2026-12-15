@@ -12,7 +12,7 @@
 <p align="center">
   <a href="#quickstart">Quickstart</a> ·
   <a href="#full-workflow">Full workflow</a> ·
-  <a href="#examples">Examples</a> ·
+  <a href="examples/README.md">Examples</a> ·
   <a href="#citation">Citation</a>
 </p>
 
@@ -69,18 +69,6 @@ enzymeart run --substrate ethanol
 Each of the two initial designs produces two variants. **Inverse folding** proposes a sequence for the predicted backbone. **Masked redesign** revises selected positions in the original sequence.
 
 Open `results/summary.json` to compare structure confidence, normalized kinetic scores, and sequence perplexity across all six candidates. Find FASTA files in `results/sequences/` and PDB files in `results/structures/`. Use a fresh `--output-dir` for each run. [Output files and fields](docs/workflow.md#where-to-find-the-results)
-
-## Examples
-
-In Colab, select **Example results** and set `design_index` to `1` to overlay the two variants on their parent. These 24-residue examples show how to compare sequence changes and structure confidence. The demo includes no experimental activity data.
-
-| Candidate | Source | Positions changed from parent | Mean pLDDT (0–100) |
-| --- | --- | ---: | ---: |
-| `design_1` | Original design | — | 56.9 |
-| `inverse_1` | Inverse folding | 20 of 24 | 71.7 |
-| `masked_1` | Masked redesign | 3 of 24 | 56.3 |
-
-The [example files](examples/README.md) also include inputs for standalone *k*<sub>cat</sub> and *K*<sub>m</sub> scoring and sample ProteinMPNN outputs.
 
 ## Documentation
 

@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://doi.org/10.64898/2026.06.27.735025"><img src="https://img.shields.io/badge/Paper-bioRxiv-8a2635?style=flat-square" alt="Read the bioRxiv preprint"></a>
   <a href="https://colab.research.google.com/drive/1FU_BGcmN15TJR9KUEGIzciv59Oi41iuU?usp=sharing"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"></a>
-  <a href="https://drive.google.com/file/d/1EkeHBFDzJs9L_RZ-jOm0klJRStZcxJpJ/view?usp=sharing"><img src="https://img.shields.io/badge/Model%20weights-1.23%20GB-287465?style=flat-square" alt="Download EnzymeArt model weights (1.23 GB)"></a>
+  <a href="https://drive.google.com/file/d/1EkeHBFDzJs9L_RZ-jOm0klJRStZcxJpJ/view?usp=sharing"><img src="https://img.shields.io/badge/Model%20weights-287465?style=flat-square" alt="Download EnzymeArt model weights"></a>
   <a href="docs/README.md"><img src="https://img.shields.io/badge/Documentation-375da4?style=flat-square" alt="Read the documentation"></a>
 </p>
 
@@ -46,7 +46,7 @@ python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl
 python -m pip install -e .
 ```
 
-[Download the design checkpoint](https://drive.google.com/file/d/1EkeHBFDzJs9L_RZ-jOm0klJRStZcxJpJ/view?usp=sharing) (1.23 GB) and save it as `checkpoints/enzymeart.ckpt` in the repository. Both commands below use this path by default. See [model assets](docs/model-assets.md) for the checksum and additional downloads.
+[Download the design checkpoint](https://drive.google.com/file/d/1EkeHBFDzJs9L_RZ-jOm0klJRStZcxJpJ/view?usp=sharing) and save it as `checkpoints/enzymeart.ckpt` in the repository. Both commands below use this path by default. See [model assets](docs/model-assets.md) for the checksum and additional downloads.
 
 ### Sequence design
 

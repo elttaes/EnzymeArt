@@ -1,11 +1,11 @@
 # EnzymeArt sequence design
 
-Follow the [installation guide](installation.md) to install CUDA-enabled PyTorch and EnzymeArt. The [model assets guide](model-assets.md) lists the packaged model configurations and tokenizers and the checkpoint you supply.
+Follow the [installation guide](installation.md) to install CUDA-enabled PyTorch and EnzymeArt. Download the [design checkpoint](model-assets.md#enzymeart-design-checkpoint) and save it as `checkpoints/enzymeart.ckpt`.
 
 Run the alcohol dehydrogenase example with your checkpoint.
 
 ```bash
-enzymeart design --checkpoint /path/to/last.ckpt
+enzymeart design --checkpoint checkpoints/enzymeart.ckpt
 ```
 
 The command writes four sequences and their scores to `designed.fasta` in the current directory. It refuses to overwrite an existing `designed.fasta`. Choose another directory with `--output-dir`.

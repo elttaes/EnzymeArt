@@ -3,6 +3,7 @@
 <p align="center"><strong>Function-guided enzyme design and computational evaluation</strong></p>
 
 <p align="center">
+  <a href="https://colab.research.google.com/drive/1FU_BGcmN15TJR9KUEGIzciv59Oi41iuU?usp=sharing"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab"></a>
   <a href="https://doi.org/10.64898/2026.06.27.735025"><img src="https://img.shields.io/badge/Paper-bioRxiv-8a2635?style=flat-square" alt="Read the EnzymeArt preprint on bioRxiv"></a>
   <a href="https://pytorch.org/get-started/locally/"><img src="https://img.shields.io/badge/Runtime-PyTorch%20CUDA-375da4?style=flat-square&amp;logo=pytorch&amp;logoColor=white" alt="PyTorch CUDA installation guide"></a>
   <a href="https://huggingface.co/biohub/esmfold_v1"><img src="https://img.shields.io/badge/Folding-ESMFold-287465?style=flat-square" alt="Upstream ESMFold model card on Hugging Face"></a>
@@ -27,7 +28,14 @@ The included demonstration uses **alcohol dehydrogenase (ADH)**. Run the standal
 
 ## Quickstart
 
-**Bring your own EnzymeArt design checkpoint.** Both `design` and `run` require this file. The repository includes neither the checkpoint nor a download link. Without it, you can still inspect the [command help](docs/installation.md#check-the-commands) and [example files](examples/README.md). See [model assets](docs/model-assets.md) for the files included in the package.
+### Run in Google Colab
+
+[Open the EnzymeArt notebook](https://colab.research.google.com/drive/1FU_BGcmN15TJR9KUEGIzciv59Oi41iuU?usp=sharing) to explore sequence design, redesign, and evaluation in your browser. The notebook sets up the environment and downloads the required models automatically.
+
+- **Full workflow** — Select a GPU runtime, choose an enzyme or enter a description, and set the substrate. Select **Runtime → Run all** to generate candidates, compare their 3D structures and scores, and export the results as a ZIP file.
+- **Example results** — Choose this mode in the first cell to explore six saved candidates without a GPU. Rotate the structures, inspect sequence changes, and compare confidence profiles.
+
+### Run locally
 
 **1. Clone the repository and create an environment.**
 
@@ -48,12 +56,14 @@ python -m pip install -e .
 python -c 'import torch; print(torch.cuda.is_available())'
 ```
 
-**3. Run the example with your checkpoint.**
+**3. Download the design checkpoint and run the example.**
 
-Replace `/path/to/last.ckpt` with the location of your checkpoint. The command uses the built-in ADH description.
+[Download the EnzymeArt design checkpoint from Google Drive](https://drive.google.com/file/d/1EkeHBFDzJs9L_RZ-jOm0klJRStZcxJpJ/view?usp=sharing) (1.23 GB). Save it as `checkpoints/enzymeart.ckpt` in the repository root. Both `design` and `run` use this path by default.
+
+Run the built-in alcohol dehydrogenase example.
 
 ```bash
-enzymeart design --checkpoint /path/to/last.ckpt
+enzymeart design --checkpoint checkpoints/enzymeart.ckpt
 ```
 
 The standalone command writes candidate sequences and design scores to `designed.fasta` in the current directory. If the file already exists, choose another directory with `--output-dir`.
@@ -63,7 +73,7 @@ The standalone command writes candidate sequences and design scores to `designed
 The full workflow starts a new design in the same environment. The final stage loads and runs third-party Python code for [ProGen2](docs/model-assets.md#progen2-code-and-weights) by default.
 
 ```bash
-enzymeart run --checkpoint /path/to/last.ckpt \
+enzymeart run --checkpoint checkpoints/enzymeart.ckpt \
   --inverse-backend proteinmpnn --substrate ethanol
 ```
 

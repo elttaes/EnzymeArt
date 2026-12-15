@@ -1,9 +1,9 @@
 # Workflow and results
 
-Run all six stages in the environment where you installed EnzymeArt. Before starting, supply your own [design checkpoint](model-assets.md#enzymeart-design-checkpoint) and review the [ProGen2 code source](model-assets.md#progen2-code-and-weights) used in the final stage.
+Run all six stages in the environment where you installed EnzymeArt. Before starting, download the [design checkpoint](model-assets.md#enzymeart-design-checkpoint) and review the [ProGen2 code source](model-assets.md#progen2-code-and-weights) used in the final stage.
 
 ```bash
-enzymeart run --checkpoint /path/to/last.ckpt \
+enzymeart run --checkpoint checkpoints/enzymeart.ckpt \
   --inverse-backend proteinmpnn --substrate ethanol
 ```
 
@@ -71,7 +71,7 @@ def inverse_fold_with_seed(pdb_paths, *, output_fasta):
 
 
 backends = replace(
-    default_backends(checkpoint=Path("/path/to/last.ckpt")),
+    default_backends(checkpoint=Path("checkpoints/enzymeart.ckpt")),
     inverse_fold_structures=inverse_fold_with_seed,
 )
 result = run_workflow(backends=backends, output_dir=Path("results/adh"))

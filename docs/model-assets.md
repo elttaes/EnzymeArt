@@ -2,19 +2,21 @@
 
 ## EnzymeArt design checkpoint
 
-You must provide your own EnzymeArt design checkpoint. This repository does not include the file or provide a download link. Pass the path to your local file with `--checkpoint`.
+[Download the EnzymeArt design checkpoint](https://drive.google.com/file/d/1EkeHBFDzJs9L_RZ-jOm0klJRStZcxJpJ/view?usp=sharing) (1.23 GB) and save it as `checkpoints/enzymeart.ckpt`. Both `design` and `run` look for this path relative to the current directory. Use `--checkpoint` to select a different location.
 
-```bash
-enzymeart design --checkpoint /path/to/last.ckpt
+The full workflow uses the same checkpoint for initial design and masked redesign. The [Colab notebook](https://colab.research.google.com/drive/1FU_BGcmN15TJR9KUEGIzciv59Oi41iuU?usp=sharing) downloads and verifies the checkpoint automatically.
+
+**SHA-256**
+
+```text
+f4a372db5cb70e397f36d7717405c62b01b2538f1b493f1156dfbf89a6aa7b11
 ```
-
-When the flag is omitted, both `design` and `run` look for `checkpoints/enzymeart.ckpt` in the current directory. The workflow uses the same checkpoint for initial design and masked redesign.
 
 ## Asset inventory
 
 | Asset | Availability | Used by |
 | --- | --- | --- |
-| EnzymeArt checkpoint | User-provided local file | Design and masked redesign |
+| EnzymeArt checkpoint | [Google Drive](https://drive.google.com/file/d/1EkeHBFDzJs9L_RZ-jOm0klJRStZcxJpJ/view?usp=sharing) | Design and masked redesign |
 | ESM-2 configuration and tokenizer | Included in [`enzymeart/resources/esm2_t30_150M_UR50D/`](../enzymeart/resources/esm2_t30_150M_UR50D) | Design |
 | BiomedBERT configuration and tokenizer | Included in [`enzymeart/resources/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext/`](../enzymeart/resources/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext). Pretrained weights are loaded from Hugging Face or its cache. | Text encoding for design and kinetic scoring |
 | ProteinMPNN `v_48_020.pt` | Included in [`vanilla_model_weights/`](../enzymeart/_vendor/proteinmpnn/vanilla_model_weights) | Default inverse-folding backend |

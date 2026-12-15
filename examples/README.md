@@ -2,12 +2,12 @@
 
 ## Alcohol dehydrogenase design
 
-EnzymeArt uses an alcohol dehydrogenase (ADH) description when you omit the prompt. Both commands below require your own local design checkpoint. The repository provides no download link for it. [Installation](../docs/installation.md) · [Model assets](../docs/model-assets.md)
+EnzymeArt uses an alcohol dehydrogenase (ADH) description when you omit the prompt. For local runs, [install EnzymeArt](../docs/installation.md) and download the [design checkpoint](../docs/model-assets.md#enzymeart-design-checkpoint).
 
 Run standalone design with your checkpoint.
 
 ```bash
-enzymeart design --checkpoint /path/to/last.ckpt
+enzymeart design --checkpoint checkpoints/enzymeart.ckpt
 ```
 
 The command writes candidates and scores to `designed.fasta` in the current directory. If this file exists, the command stops. Choose another directory with `--output-dir`. [Sequence design](../docs/sequence-design.md)
@@ -15,7 +15,7 @@ The command writes candidates and scores to `designed.fasta` in the current dire
 The full workflow starts a new design in the same Python environment and runs [third-party ProGen2 code](../docs/model-assets.md#progen2-code-and-weights) during scoring.
 
 ```bash
-enzymeart run --checkpoint /path/to/last.ckpt \
+enzymeart run --checkpoint checkpoints/enzymeart.ckpt \
   --inverse-backend proteinmpnn --substrate ethanol
 ```
 

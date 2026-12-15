@@ -1,6 +1,6 @@
 # Workflow and results
 
-Run all six stages in the environment where you installed EnzymeArt. Before starting, download the [design checkpoint](model-assets.md#enzymeart-design-checkpoint) and review the [ProGen2 code source](model-assets.md#progen2-code-and-weights) used in the final stage.
+Run all six stages in the environment where you installed EnzymeArt. Before starting, download the [design checkpoint](model-assets.md#enzymeart-design-checkpoint) and review the [model sources](model-assets.md#asset-inventory).
 
 ```bash
 enzymeart run --checkpoint checkpoints/enzymeart.ckpt \

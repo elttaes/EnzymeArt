@@ -23,11 +23,7 @@ f4a372db5cb70e397f36d7717405c62b01b2538f1b493f1156dfbf89a6aa7b11
 | EnzymeArt-KC and EnzymeArt-KM checkpoints | Included in [`enzymeart/resources/kinetics/`](../enzymeart/resources/kinetics) | Kinetic scoring |
 | [ESMC-300M](https://huggingface.co/biohub/ESMC-300M-hf) | `biohub/ESMC-300M-hf`, loaded from Hugging Face or its cache | Mask guidance, pseudo-perplexity, and kinetic sequence embeddings |
 | ESMFold | Loaded from the pretrained model source or the configured cache | Structure prediction |
-| [ProGen2](#progen2-code-and-weights) | [`hugohrban/progen2-small`](https://huggingface.co/hugohrban/progen2-small) by default, including Python code | Perplexity |
+| ProGen2 | [`hugohrban/progen2-small`](https://huggingface.co/hugohrban/progen2-small) (unpinned) or a local directory set via `ENZYMEART_PROGEN2_MODEL`. Loading either source runs its Python code (`trust_remote_code=True`). | Perplexity |
 | ESM-IF1 | Loaded when first using `--inverse-backend esmif` | Optional inverse-folding backend |
 
 The first use of a pretrained model may need network access to populate its cache.
-
-## ProGen2 code and weights
-
-The full workflow loads ProGen2 with `trust_remote_code=True`. This allows Python code from the model repository to run in your environment. The default source has no pinned revision. To use a local copy you have reviewed, set `ENZYMEART_PROGEN2_MODEL` to its directory before starting EnzymeArt. The loader can also execute model code from local directories.

@@ -60,7 +60,7 @@ The command writes `designed.fasta` in the current directory. Each FASTA header 
 
 ## Full workflow
 
-Run design, redesign, and evaluation together for ADH with ethanol as the substrate. This command starts a new design and runs [third-party model code](docs/model-assets.md#progen2-code-and-weights) during scoring.
+This example starts a new ADH design run, generates variants, and evaluates all candidates with ethanol as the substrate.
 
 ```bash
 enzymeart run --substrate ethanol
@@ -94,4 +94,4 @@ EnzymeArt builds on [ESM](https://github.com/Biohub/esm-archive), [ESMC](https:/
 
 ## License
 
-The bundled [MIT license](enzymeart/_vendor/proteinmpnn/LICENSE) applies to ProteinMPNN. EnzymeArt has no separate license for its own code or weights.
+EnzymeArt is licensed under the [MIT License](https://opensource.org/license/mit).

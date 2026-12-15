@@ -8,7 +8,7 @@ With your PyTorch build installed, run this command from the repository root.
 python -m pip install -e .
 ```
 
-The package installs Transformers 5.16.1 for both EnzymeArt generation and native ESMC support. Download the [design checkpoint](model-assets.md#enzymeart-design-checkpoint). Other pretrained models may download on first use. The full workflow also executes [ProGen2 model code](model-assets.md#progen2-code-and-weights).
+The package installs Transformers 5.16.1 for both EnzymeArt generation and native ESMC support. Download the [design checkpoint](model-assets.md#enzymeart-design-checkpoint). EnzymeArt downloads additional [model assets](model-assets.md#asset-inventory) as needed.
 
 ## Verified environment
 

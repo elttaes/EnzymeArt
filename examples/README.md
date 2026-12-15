@@ -12,7 +12,7 @@ enzymeart design --checkpoint checkpoints/enzymeart.ckpt
 
 The command writes candidates and scores to `designed.fasta` in the current directory. If this file exists, the command stops. Choose another directory with `--output-dir`. [Sequence design](../docs/sequence-design.md)
 
-The full workflow starts a new design in the same Python environment and runs [third-party ProGen2 code](../docs/model-assets.md#progen2-code-and-weights) during scoring.
+The [full workflow](../docs/workflow.md) starts a new design and evaluates the original sequences and their variants.
 
 ```bash
 enzymeart run --checkpoint checkpoints/enzymeart.ckpt \
